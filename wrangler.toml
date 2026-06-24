@@ -1,0 +1,19 @@
+# Cloudflare Worker — Infrasity agent-tracker (no-code reverse proxy)
+#
+# Project name is intentionally "agent-tracker" — keep it as-is during the
+# Deploy to Cloudflare flow.
+name = "agent-tracker"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# ── Variables ────────────────────────────────────────────────────────────────
+# Set these in: Cloudflare Dashboard → Workers → agent-tracker → Settings → Variables
+#
+#   ORIGIN_URL          (plaintext)  the real site to proxy, e.g. https://elastic.co
+#   INFRASITY_API_KEY   (secret)     your infra_live_… key from Dev Intelligence → Agent Traffic
+#
+# ORIGIN_URL is declared here as a placeholder so it shows up in the dashboard;
+# overwrite it with your real origin. INFRASITY_API_KEY is a secret and must NOT
+# be committed — add it via the dashboard (or `wrangler secret put INFRASITY_API_KEY`).
+[vars]
+ORIGIN_URL = ""
